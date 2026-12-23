@@ -69,7 +69,7 @@ UTF-8 values are strings; non-UTF8 paths/content use `{ "bytes": "BASE64" }`. Co
 
 Mandatory exclusions cover `.git` trees, `.env*`, `id_rsa*`, and `.pem`, `.key`, `.crt`, `.cer`, `.p12`, `.pfx` files. Positive globs, `--full`, `--hidden`, and `--no-ignore` cannot override them.
 
-Optional defaults exclude `node_modules`, `vendor`, `build`, `dist`, `target`, `coverage`, `.venv`, `venv`, and `__pycache__`. Explicit TOML policy controls optional globs and bound defaults:
+Optional defaults exclude `node_modules`, `vendor`, `build`, `dist`, `target`, `obj`, `bin/Debug`, `bin/Release`, `coverage`, `.venv`, `venv`, and `__pycache__`. Explicit TOML policy controls optional globs and bound defaults:
 
 ```toml
 optional_globs = ["!**/private-notes/**"]
@@ -90,7 +90,7 @@ Policies load only through explicit `--policy`. Unknown keys, malformed TOML, du
 
 The portable skill is `skills/codebase-search/SKILL.md`; its checkout mirror is `.agents/skills/codebase-search/SKILL.md`. Searches do not install hooks or contact a registry.
 
-Hook setup requires an explicit `--home` path and remains opt-in. It can target the current user's home; project scope is rejected. For a disposable integration check:
+Hook setup defaults to the ambient `$HOME` (with optional `--home PATH` override) and remains opt-in; project scope is rejected. For a disposable integration check:
 
 ```bash
 integration_home=$(mktemp -d)

@@ -208,8 +208,8 @@ Policy is an intersection, not a replacement for safety:
    files, private-key and certificate extensions (`.pem`, `.key`, `.crt`,
    `.cer`, `.p12`, `.pfx`), and `id_rsa*` names.
 2. Optional default exclusions are `node_modules`, `vendor`, `build`, `dist`,
-   `target`, `coverage`, `.venv`, `venv`, and `__pycache__` trees. `--full` or
-   an explicit policy may include these again.
+   `target`, `obj`, `bin/Debug`, `bin/Release`, `coverage`, `.venv`, `venv`, and
+   `__pycache__` trees. `--full` or an explicit policy may include these again.
 3. Ripgrep ignore files and command filters (`--glob`, type flags,
    `--no-ignore`, and `--hidden`) refine the optional set only.
 

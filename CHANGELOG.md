@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — AXI catalog admission & .NET exclusion updates
+
+- Addressed all five `kunchenguid/axi#246` admission gaps: live content-first bare orientation (`root`, `file_count`, `top_file_types`), consistent exit code `2` with valid command flags in both TOON and JSON modes, minimal default `search` fields (`path`, `line`, `column`, `text`), contextual next-step `help` hints on bounded output, and ambient `HOME` default for `setup hooks <install|status|uninstall>` (with optional `--home PATH` override).
+- Added `.NET` build artifact exclusions (`obj/`, `bin/Debug/`, `bin/Release/`) to default optional globs (`--full` still includes them).
+
 ## 0.1.0 — published GitHub pre-release
 
 Released from main `3dc5b60ff3adf58086ecdb6f1fd45d1c919fe102` as GitHub pre-release `v0.1.0` on 2026-10-09.

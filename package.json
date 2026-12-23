@@ -1,6 +1,6 @@
 {
   "name": "codebase-search-axi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bounded, read-only codebase search CLI for agents, built around ripgrep with axi-sdk-js.",
   "type": "module",
   "license": "MIT",

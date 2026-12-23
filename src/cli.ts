@@ -18,6 +18,7 @@ import {
   type AxiCliOptions,
 } from "axi-sdk-js";
 import { encode as encodeToon } from "@toon-format/toon";
+import { homedir } from "node:os";
 import { extname } from "node:path";
 import { RgBackend, reap, RgError, type RgOptions } from "./backend.js";
 import { count, files, matches, metrics } from "./results.js";
@@ -389,8 +390,8 @@ const COMMAND_SUMMARIES: Record<string, string> = {
 function commandHelp(command: string): string {
   const lines: string[] = [`codebase-search ${command} — ${COMMAND_SUMMARIES[command] ?? ""}`];
   if (command === "setup") {
-    lines.push("Usage: codebase-search setup hooks <install|status|uninstall> --home PATH");
-    lines.push("Flags: --home PATH");
+    lines.push("Usage: codebase-search setup hooks <install|status|uninstall> [--home PATH]");
+    lines.push("Flags: --home PATH (default: $HOME), --json");
     return lines.join("\n");
   }
   if (command === "search" || command === "context" || command === "count") {
@@ -433,9 +434,10 @@ function setupCommand(args: string[]): Record<string, unknown> | string {
       homeDir = args[++i];
     } else throw usageError(`unrecognized argument: ${arg}`);
   }
-  if (!homeDir) throw usageError("--home PATH is required for setup hooks");
+  const resolvedHome = homeDir ?? (process.env.HOME || homedir());
+  if (!resolvedHome) throw usageError("--home PATH is required when HOME is unset");
   const hookErrors: string[] = [];
-  const options = { scope: "user" as const, homeDir, onError: (message: string) => hookErrors.push(message) };
+  const options = { scope: "user" as const, homeDir: resolvedHome, onError: (message: string) => hookErrors.push(message) };
   let record: Record<string, unknown>;
   if (action === "install") {
     installSessionStartHooks(options);

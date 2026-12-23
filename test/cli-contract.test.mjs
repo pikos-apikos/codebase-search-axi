@@ -217,12 +217,39 @@ test("setup hooks is explicit, idempotent, and preserves unrelated home files", 
   }
 });
 
-test("setup hooks requires an explicit isolated home", async () => {
-  for (const action of ["status", "install", "uninstall"]) {
-    const { data, code } = await runCli(["setup", "hooks", action]);
-    assert.equal(code, 2);
-    assert.equal(data.status, "error");
-    assert.equal(data.error, "invalid_command");
+test("setup hooks defaults to ambient HOME when --home is omitted", async () => {
+  const home = makeRoot();
+  try {
+    for (const action of ["status", "install", "status", "uninstall", "status"]) {
+      const { data, code } = await runCli(["setup", "hooks", action], {
+        env: { ...process.env, HOME: home },
+      });
+      assert.equal(code, 0);
+      assert.equal(data.status, "ok");
+      assert.equal(data.action, action);
+    }
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});
+
+test("default optional exclusions skip .NET obj and bin/Debug|Release artifacts while --full includes them", async () => {
+  const root = makeRoot();
+  try {
+    write(root, "src/App.cs", "needle\n");
+    write(root, "src/obj/Debug/App.g.cs", "needle\n");
+    write(root, "src/bin/Debug/App.txt", "needle\n");
+    write(root, "src/bin/Release/App.txt", "needle\n");
+    write(root, "bin/tool", "needle\n");
+    const bounded = await runCli(["search", "needle", "--root", root]);
+    assert.equal(bounded.code, 0);
+    const paths = bounded.data.matches.map((m) => m.path).sort();
+    assert.deepEqual(paths, ["bin/tool", "src/App.cs"]);
+    const full = await runCli(["search", "needle", "--root", root, "--full"]);
+    assert.equal(full.code, 0);
+    assert.equal(full.data.matches.length, 5);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
 
