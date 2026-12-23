@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — upstream `axi-sdk-js` 0.1.14 & release tarball
+
+- Upgraded `axi-sdk-js` from `0.1.13` to `0.1.14` (fixes duplicate managed `SessionStart` hooks per `kunchenguid/axi#261`).
+- Verified against all 10 current AXI principles (`principles.yaml`), `npm test` (76/76), `check:skill`, and `package:check`.
+
 ## 0.1.1 — AXI catalog admission & .NET exclusion updates
 
 - Addressed all five `kunchenguid/axi#246` admission gaps: live content-first bare orientation (`root`, `file_count`, `top_file_types`), consistent exit code `2` with valid command flags in both TOON and JSON modes, minimal default `search` fields (`path`, `line`, `column`, `text`), contextual next-step `help` hints on bounded output, and ambient `HOME` default for `setup hooks <install|status|uninstall>` (with optional `--home PATH` override).

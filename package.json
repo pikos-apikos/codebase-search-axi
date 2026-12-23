@@ -1,6 +1,6 @@
 {
   "name": "codebase-search-axi",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Bounded, read-only codebase search CLI for agents, built around ripgrep with axi-sdk-js.",
   "type": "module",
   "license": "MIT",
@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@toon-format/toon": "2.3.1",
-    "axi-sdk-js": "0.1.13",
+    "axi-sdk-js": "0.1.14",
     "smol-toml": "1.9.0"
   },
   "devDependencies": {
